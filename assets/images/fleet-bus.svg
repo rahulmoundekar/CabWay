@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="CabWay 32 and 45 Seater AC Luxury Coach Bus">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f8fa"/>
+      <stop offset="100%" stop-color="#eceff4"/>
+    </linearGradient>
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e5e9f0"/>
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222834"/>
+      <stop offset="100%" stop-color="#111317"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bgGrad)"/>
+  <ellipse cx="400" cy="408" rx="300" ry="26" fill="#111317" opacity="0.14"/>
+  <!-- Bus Main Body -->
+  <path d="M110 150 C110 120 135 105 170 105 L635 105 C675 105 698 128 704 166 L714 275 C716 300 712 340 692 352 L118 352 C102 348 96 325 96 300 L96 185 Z" fill="url(#bodyGrad)" stroke="#cfd6e2" stroke-width="3"/>
+  <!-- Roof AC Unit -->
+  <rect x="240" y="90" width="240" height="18" rx="9" fill="#d8dee9" stroke="#bac2cf" stroke-width="2"/>
+  <!-- CabWay Amber Accent Stripe -->
+  <path d="M97 265 L712 265 L713 282 L97 282 Z" fill="#f5b700"/>
+  <path d="M98 286 L712 286 L711 296 L98 296 Z" fill="#111317"/>
+  <!-- Side Windows -->
+  <rect x="132" y="138" width="84" height="88" rx="8" fill="url(#glassGrad)"/>
+  <rect x="226" y="138" width="84" height="88" rx="8" fill="url(#glassGrad)"/>
+  <rect x="320" y="138" width="84" height="88" rx="8" fill="url(#glassGrad)"/>
+  <rect x="414" y="138" width="84" height="88" rx="8" fill="url(#glassGrad)"/>
+  <rect x="508" y="138" width="84" height="88" rx="8" fill="url(#glassGrad)"/>
+  <!-- Front Windshield -->
+  <path d="M604 134 L678 134 C688 134 694 144 696 158 L704 226 L604 226 Z" fill="url(#glassGrad)"/>
+  <!-- Luggage Bays -->
+  <rect x="255" y="302" width="110" height="42" rx="4" fill="#eef1f5" stroke="#c8d0dc" stroke-width="2"/>
+  <rect x="374" y="302" width="110" height="42" rx="4" fill="#eef1f5" stroke="#c8d0dc" stroke-width="2"/>
+  <rect x="493" y="302" width="85" height="42" rx="4" fill="#eef1f5" stroke="#c8d0dc" stroke-width="2"/>
+  <!-- Headlight & Grille -->
+  <rect x="676" y="298" width="32" height="16" rx="5" fill="#f5b700"/>
+  <rect x="650" y="324" width="52" height="14" rx="4" fill="#1b1f26"/>
+  <!-- Wheels -->
+  <circle cx="206" cy="356" r="40" fill="#1b1f26"/>
+  <circle cx="206" cy="356" r="22" fill="#cfd6e2"/>
+  <circle cx="206" cy="356" r="9" fill="#1b1f26"/>
+  <circle cx="606" cy="356" r="40" fill="#1b1f26"/>
+  <circle cx="606" cy="356" r="22" fill="#cfd6e2"/>
+  <circle cx="606" cy="356" r="9" fill="#1b1f26"/>
+  <!-- Badge -->
+  <rect x="132" y="240" width="160" height="20" rx="4" fill="#111317"/>
+  <text x="212" y="254" fill="#f5b700" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">32 &amp; 45 SEATER AC COACH</text>
+</svg>
