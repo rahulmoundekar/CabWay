@@ -2047,6 +2047,78 @@ h4 {
   }
 }
 
+/* Middle-Left Editorial Vertical Social Rail (Instagram & WhatsApp) */
+.floating-left-social {
+  display: none;
+}
+
+@media (min-width: 1240px) {
+  .floating-left-social {
+    position: fixed;
+    left: 0.75rem;
+    top: 52%;
+    transform: translateY(-50%);
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.78rem 0.44rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(1, 29, 58, 0.09);
+    box-shadow: 0 8px 24px rgba(1, 29, 58, 0.14);
+  }
+}
+
+.social-rail-line {
+  width: 1px;
+  height: 36px;
+  background: rgba(1, 29, 58, 0.24);
+  display: block;
+}
+
+.social-rail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.48rem;
+  color: #2b3a4f;
+  transition: transform var(--transition), color var(--transition);
+}
+
+.social-rail-item:hover,
+.social-rail-item:focus-visible {
+  transform: translateY(-2px);
+  color: var(--cw-primary);
+}
+
+.social-rail-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  transition: transform var(--transition);
+}
+
+.social-rail-item:hover .social-rail-icon {
+  transform: scale(1.1);
+}
+
+.social-rail-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
 /* Middle-Right Hover In/Out Sticky WhatsApp & Booking CTA Tabs */
 .floating-right-cta {
   position: fixed;

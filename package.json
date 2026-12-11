@@ -1,0 +1,17 @@
+{
+  "name": "cabway",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "cf:dev": "cf dev",
+    "cf:build": "cf build",
+    "cf:deploy": "cf deploy",
+    "deploy": "cf deploy"
+  },
+  "devDependencies": {
+    "cf": "^1.0.0",
+    "wrangler": "^4.172.1"
+  }
+}
