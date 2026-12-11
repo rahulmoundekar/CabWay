@@ -1,6 +1,7 @@
 # wrangler / cloudflare build files
 .wrangler
 .cloudflare
+dist
 .dev.vars*
 !.dev.vars.example
 .env*

@@ -8,7 +8,10 @@
       "enabled": true
     }
   },
+  "build": {
+    "command": "node scripts/build-assets.mjs"
+  },
   "assets": {
-    "directory": "."
+    "directory": "./dist"
   }
 }
