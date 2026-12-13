@@ -1,0 +1,43 @@
+# CabWay
+
+> CabWay Mobility Services provides verified outstation cabs, Pune to Mumbai Airport pickup/drop transfers, executive SUVs, Force Urbania luxury vans, and 32/45-seater AC buses across Pune, Mumbai, Navi Mumbai, and Maharashtra with transparent, zero-hidden-fee pricing.
+
+## Contact & Dispatch
+
+- **Website:** https://cabway.in/
+- **24/7 Phone Dispatch:** +91 95270 70798
+- **WhatsApp Booking:** https://wa.me/919527070798
+- **Instagram:** https://www.instagram.com/cabwaytravel/
+- **Email:** bookings@cabway.in
+- **Pune Dispatch Hub:** FC Road, Shivajinagar, Pune 411004
+- **Mumbai Airport Desk:** Sahar Road, Andheri East, Mumbai 400099
+
+## Pune to Mumbai Fixed Corridor Rates
+
+- **Sedan (Dzire / Tour S / Aura):** ₹3,200 All Included (Drop or Pickup)
+- **Ertiga / Rumion (6-7 Seater):** ₹3,500 All Included (Drop or Pickup)
+- **Innova Crysta Drop (Pune to Mumbai):** ₹5,000 All Included
+- **Innova Crysta Pickup (Mumbai / CSMIA to Pune):** ₹5,000 + Parking Extra
+- **Innova Hycross Drop (Pune to Mumbai):** ₹6,000 All Included
+
+## Per-Kilometer Fleet Rate Card
+
+- **Sedan (Dzire / Aura / Tour S):** ₹14/km (4 Passengers)
+- **Ertiga / Rumion:** ₹15/km (6-7 Passengers)
+- **Toyota Innova:** ₹18/km (7 Passengers)
+- **Toyota Innova Crysta (White & Black):** ₹20/km (7 Passengers)
+- **Toyota Innova Hycross (Luxury Hybrid):** ₹25/km (7 Passengers)
+- **Force Tempo Traveller (12-17 Seater):** ₹28/km
+- **Force Urbania Luxury Van (13-17 Seater):** ₹36/km
+- **32-Seater & 45-Seater AC Coach Buses:** ₹45/km – ₹55/km
+
+## Core Pages
+
+- [Home & Instant Fare Estimator](https://cabway.in/): Live 3-step trip calculator with geolocation autocomplete, Haversine distance estimation, and instant WhatsApp confirmation.
+- [Fleet & Rate Card](https://cabway.in/fleet.html): Complete specifications and pricing for Dzire, Aura, Tour S, Ertiga, Rumion, Innova, Crysta, Hycross, Force Urbania, Tempo Traveller, and 32/45-seater AC buses.
+- [Pune to Mumbai Packages](https://cabway.in/packages.html): Fixed-fare corridor packages covering Mumbai Airport (BOM T1/T2), Navi Mumbai International Airport (NMIA), Atal Setu (MTHL), Pune Airport (PNQ), Lonavala, Mahabaleshwar, and Shirdi.
+- [Tours & Pune Darshan](https://cabway.in/tours.html): Curated outstation cab & bus packages from Pune to Mumbai, Alibaug, Shirdi (via Samruddhi / Sinnar corridors), Nashik, Goa, Gokarna, Mahabaleshwar, Lonavala, and Pune City Sightseeing.
+- [About, Safety & Terms](https://cabway.in/about.html): Police-verified chauffeurs, flight tracking, corporate travel, and service Terms & Conditions.
+- [FAQs & Billing Policies](https://cabway.in/faq.html): Night charges, waiting grace periods, toll/parking inclusions, and free cancellation windows.
+- [Contact & Group Charters](https://cabway.in/contact.html): 24/7 dispatch phone, WhatsApp, and custom 32/45-seater bus callback form.
+- [Privacy Policy](https://cabway.in/privacy-policy.html): DPDP-aligned passenger data, optional GPS lookup, and cookie consent disclosure.

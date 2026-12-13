@@ -5,6 +5,8 @@
 
 :root {
   --cw-primary: #fd5300;
+  --cw-primary-btn: #cf4200;
+  --cw-primary-btn-hover: #b33800;
   --cw-primary-hover: #e04800;
   --cw-on-primary: #ffffff;
   --cw-primary-soft: #fff4ed;
@@ -26,8 +28,8 @@
 }
 
 :root {
-  --cw-whatsapp: #128c7e;
-  --cw-whatsapp-dark: #0f766a;
+  --cw-whatsapp: #0b7468;
+  --cw-whatsapp-dark: #095f55;
   --cw-success: #15803d;
   --cw-success-bg: #ecfdf3;
   --cw-error: #c81e1e;
@@ -237,15 +239,15 @@ h4 {
 }
 
 .btn-primary {
-  background-color: var(--cw-primary);
+  background-color: var(--cw-primary-btn);
   color: var(--cw-on-primary);
-  border-color: var(--cw-primary);
+  border-color: var(--cw-primary-btn);
   box-shadow: 0 4px 14px var(--cw-primary-glow);
 }
 
 .btn-primary:hover {
-  background-color: var(--cw-primary-hover);
-  border-color: var(--cw-primary-hover);
+  background-color: var(--cw-primary-btn-hover);
+  border-color: var(--cw-primary-btn-hover);
   transform: translateY(-1px);
 }
 
@@ -552,13 +554,13 @@ h4 {
   overflow: hidden;
 }
 
-.hero-bg::before {
-  content: "";
+.hero-bg-img {
   position: absolute;
   inset: 0;
-  background-image: url("../images/hero-cab.jpg");
-  background-size: cover;
-  background-position: 62% 58%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 58%;
   transform: scaleX(-1);
 }
 
