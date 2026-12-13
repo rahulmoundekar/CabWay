@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "node server.js",
     "build": "node scripts/build-assets.mjs",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "indexnow": "node scripts/submit-indexnow.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.172.1"

@@ -1815,10 +1815,11 @@
   function initCookieConsent() {
     let banner = document.getElementById("cookie-consent-banner");
     if (!banner) {
-      banner = document.createElement("aside");
+      banner = document.createElement("div");
       banner.id = "cookie-consent-banner";
       banner.className = "cookie-banner";
       banner.setAttribute("role", "dialog");
+      banner.setAttribute("aria-modal", "false");
       banner.setAttribute("aria-live", "polite");
       banner.setAttribute("aria-label", "Cookie consent");
       banner.innerHTML = `

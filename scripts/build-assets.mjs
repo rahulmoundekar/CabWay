@@ -14,9 +14,8 @@ const publicFiles = fs
   .filter(
     (name) =>
       name.endsWith(".html") ||
-      name === "robots.txt" ||
+      name.endsWith(".txt") ||
       name === "sitemap.xml" ||
-      name === "llms.txt" ||
       name === "_headers"
   );
 
