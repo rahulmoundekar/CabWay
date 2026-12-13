@@ -6,8 +6,106 @@
 (function () {
   "use strict";
 
+  // Enforce HTTPS automatically in production while leaving local dev servers untouched
+  if (
+    typeof window !== "undefined" &&
+    window.location &&
+    window.location.protocol === "http:" &&
+    window.location.hostname &&
+    !/^(localhost|127\.0\.0\.1|\[::1\])$/i.test(window.location.hostname)
+  ) {
+    window.location.replace(window.location.href.replace(/^http:/i, "https:"));
+    return;
+  }
+
   const WHATSAPP_NUMBER = "919527070798";
   const DISPLAY_PHONE = "+91 95270 70798";
+  const COOKIE_CONSENT_KEY = "cabway_cookie_consent";
+  const ANALYTICS_CONFIG = {
+    // Optional third-party measurement IDs; leave blank until activated in Cloudflare/GA4
+    cloudflareBeaconToken: "",
+    ga4MeasurementId: "",
+  };
+
+  /* ------------------------------------------------------------------------
+     Consent-Aware Privacy-First Analytics
+     ------------------------------------------------------------------------ */
+  const CabWayAnalytics = {
+    hasConsent() {
+      try {
+        if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return false;
+        return localStorage.getItem(COOKIE_CONSENT_KEY) === "all";
+      } catch (_) {
+        return false;
+      }
+    },
+    enableExternalAnalytics() {
+      if (!this.hasConsent()) return;
+      if (ANALYTICS_CONFIG.cloudflareBeaconToken && !document.getElementById("cw-cf-analytics")) {
+        const s = document.createElement("script");
+        s.id = "cw-cf-analytics";
+        s.defer = true;
+        s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        s.setAttribute("data-cf-beacon", JSON.stringify({ token: ANALYTICS_CONFIG.cloudflareBeaconToken }));
+        document.head.appendChild(s);
+      }
+      if (ANALYTICS_CONFIG.ga4MeasurementId && !document.getElementById("cw-ga4-analytics")) {
+        const s = document.createElement("script");
+        s.id = "cw-ga4-analytics";
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ANALYTICS_CONFIG.ga4MeasurementId)}`;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag("js", new Date());
+        window.gtag("config", ANALYTICS_CONFIG.ga4MeasurementId, { anonymize_ip: true });
+      }
+    },
+    track(eventName, meta) {
+      if (!this.hasConsent()) return;
+      const payload = {
+        event: eventName,
+        page: window.location.pathname.split("/").pop() || "index.html",
+        ts: new Date().toISOString(),
+        ...(meta && typeof meta === "object" ? meta : {}),
+      };
+      try {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(payload);
+        if (typeof window.gtag === "function") {
+          window.gtag("event", eventName, meta || {});
+        }
+        const existing = JSON.parse(sessionStorage.getItem("cabway_analytics_events") || "[]");
+        existing.push(payload);
+        sessionStorage.setItem("cabway_analytics_events", JSON.stringify(existing.slice(-30)));
+      } catch (_) {}
+    },
+  };
+
+  /* ------------------------------------------------------------------------
+     Front-End Anti-Spam Protection (Honeypot, Payload Check & Burst Cooldown)
+     ------------------------------------------------------------------------ */
+  const SpamGuard = {
+    lastSubmittedAt: {},
+    isHoneypotTripped(form) {
+      const hp = form ? form.querySelector('input[name="website"]') : null;
+      return Boolean(hp && hp.value.trim().length > 0);
+    },
+    containsSpamContent(value) {
+      if (!value) return false;
+      const str = String(value);
+      if (/<\s*script|javascript:|\[url=/i.test(str)) return true;
+      const urls = str.match(/https?:\/\/|www\./gi);
+      return Boolean(urls && urls.length >= 2);
+    },
+    isRateLimited(key, cooldownMs) {
+      const last = this.lastSubmittedAt[key] || 0;
+      return Date.now() - last < cooldownMs;
+    },
+    markSubmitted(key) {
+      this.lastSubmittedAt[key] = Date.now();
+    },
+  };
 
   /* ------------------------------------------------------------------------
      Vehicle Rate Card (Matching User's Exact Inventory & Rates)
@@ -912,6 +1010,8 @@
       const nameVal = nameInput.value.trim();
       if (nameVal.length < 2) {
         markInvalid(nameInput, "Please enter your full name.");
+      } else if (SpamGuard.containsSpamContent(nameVal)) {
+        markInvalid(nameInput, "Please enter a valid passenger name without links or scripts.");
       }
 
       const normalizedPhone = normalizePhone(phoneInput.value);
@@ -920,6 +1020,10 @@
           phoneInput,
           "Enter a valid 10-digit Indian mobile number (e.g. +91 98765 43210)."
         );
+      }
+
+      if (notesInput && SpamGuard.containsSpamContent(notesInput.value)) {
+        markInvalid(notesInput, "Notes cannot include scripts or multiple URLs.");
       }
 
       if (firstInvalid) {
@@ -1283,11 +1387,19 @@
     if (step1NextBtn) {
       step1NextBtn.addEventListener("click", () => {
         syncMinDateTime(false);
-        if (validateStep1()) goToStep(2);
+        if (validateStep1()) {
+          goToStep(2);
+          CabWayAnalytics.track("estimator_step_2", { tripType: tripInput.value });
+        }
       });
     }
     if (step2BackBtn) step2BackBtn.addEventListener("click", () => goToStep(1));
-    if (step2NextBtn) step2NextBtn.addEventListener("click", () => goToStep(3));
+    if (step2NextBtn) {
+      step2NextBtn.addEventListener("click", () => {
+        goToStep(3);
+        CabWayAnalytics.track("estimator_step_3", { cabId: getSelectedCab() });
+      });
+    }
     if (step3BackBtn) step3BackBtn.addEventListener("click", () => goToStep(2));
     if (editRouteBtn) editRouteBtn.addEventListener("click", () => goToStep(1));
     if (editCabBtn) editCabBtn.addEventListener("click", () => goToStep(2));
@@ -1305,6 +1417,14 @@
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (SpamGuard.isHoneypotTripped(form)) {
+        showToast("Unable to process automated submission.");
+        return;
+      }
+      if (SpamGuard.isRateLimited("booking", 3500)) {
+        showToast("Please wait a moment before submitting another booking.");
+        return;
+      }
       syncMinDateTime(false);
       const data = validateForm();
       if (!data) return;
@@ -1377,6 +1497,12 @@
       formFieldsWrap.hidden = true;
       confirmationWrap.hidden = false;
       confirmationWrap.focus();
+      SpamGuard.markSubmitted("booking");
+      CabWayAnalytics.track("booking_confirmed", {
+        tripType: data.tripType,
+        cabId: data.cabId,
+        distanceKm: data.distance,
+      });
       showToast(`Booking ${refId} confirmed! Ready for dispatch.`);
     });
 
@@ -1455,6 +1581,14 @@
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (SpamGuard.isHoneypotTripped(form)) {
+        showToast("Unable to process automated submission.");
+        return;
+      }
+      if (SpamGuard.isRateLimited("contact", 3500)) {
+        showToast("Please wait a moment before sending another request.");
+        return;
+      }
       let valid = true;
 
       const setErr = (el, msg) => {
@@ -1464,16 +1598,34 @@
         if (msg) valid = false;
       };
 
-      setErr(nameEl, nameEl.value.trim().length < 2 ? "Please enter your name." : "");
+      const nameVal = nameEl.value.trim();
+      setErr(
+        nameEl,
+        nameVal.length < 2
+          ? "Please enter your name."
+          : SpamGuard.containsSpamContent(nameVal)
+            ? "Please enter a valid name without links or scripts."
+            : ""
+      );
       const normPhone = normalizePhone(phoneEl.value);
       setErr(phoneEl, normPhone ? "" : "Enter a valid 10-digit Indian mobile number (e.g. +91 98765 43210).");
-      setErr(routeEl, routeEl.value.trim().length < 3 ? "Please mention your pickup/drop route or query." : "");
+      const routeVal = routeEl.value.trim();
+      setErr(
+        routeEl,
+        routeVal.length < 3
+          ? "Please mention your pickup/drop route or query."
+          : SpamGuard.containsSpamContent(routeVal)
+            ? "Message cannot contain scripts or multiple URLs."
+            : ""
+      );
 
       if (!valid) return;
 
       statusEl.hidden = false;
-      statusEl.textContent = `Thank you, ${nameEl.value.trim()}! Our 24/7 dispatch desk will call ${normPhone} within 5 minutes. For urgent pickups, call ${DISPLAY_PHONE}.`;
+      statusEl.textContent = `Thank you, ${nameVal}! Our 24/7 dispatch desk will call ${normPhone} within 5 minutes. For urgent pickups, call ${DISPLAY_PHONE}.`;
       form.reset();
+      SpamGuard.markSubmitted("contact");
+      CabWayAnalytics.track("contact_callback_submitted");
       showToast("Callback request submitted.");
     });
   }
@@ -1657,6 +1809,88 @@
     startAuto();
   }
 
+  /* ------------------------------------------------------------------------
+     Cookie Consent Banner & Outbound Click Analytics
+     ------------------------------------------------------------------------ */
+  function initCookieConsent() {
+    let banner = document.getElementById("cookie-consent-banner");
+    if (!banner) {
+      banner = document.createElement("aside");
+      banner.id = "cookie-consent-banner";
+      banner.className = "cookie-banner";
+      banner.setAttribute("role", "dialog");
+      banner.setAttribute("aria-live", "polite");
+      banner.setAttribute("aria-label", "Cookie consent");
+      banner.innerHTML = `
+        <div class="cookie-banner-inner">
+          <div class="cookie-banner-copy">
+            <h2>Cookies &amp; Ride Preferences</h2>
+            <p>
+              CabWay uses essential browser storage to remember your trip estimator &amp; booking summary, plus optional privacy-safe analytics. Read our <a href="privacy-policy.html">Privacy Policy</a>.
+            </p>
+          </div>
+          <div class="cookie-banner-actions">
+            <button type="button" id="cookie-essential-btn" class="btn btn-sm cookie-btn-essential">Essential Only</button>
+            <button type="button" id="cookie-accept-btn" class="btn btn-primary btn-sm">Accept All</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(banner);
+    }
+
+    const saveChoice = (choice) => {
+      try {
+        localStorage.setItem(COOKIE_CONSENT_KEY, choice);
+      } catch (_) {}
+      banner.hidden = true;
+      if (choice === "all") {
+        CabWayAnalytics.enableExternalAnalytics();
+        CabWayAnalytics.track("page_view");
+      }
+      showToast(choice === "all" ? "Cookie preferences saved (All enabled)." : "Essential storage only enabled.");
+    };
+
+    const acceptBtn = banner.querySelector("#cookie-accept-btn");
+    const essentialBtn = banner.querySelector("#cookie-essential-btn");
+    if (acceptBtn) acceptBtn.addEventListener("click", () => saveChoice("all"));
+    if (essentialBtn) essentialBtn.addEventListener("click", () => saveChoice("essential"));
+
+    let existingChoice = null;
+    try {
+      existingChoice = localStorage.getItem(COOKIE_CONSENT_KEY);
+    } catch (_) {}
+
+    if (existingChoice === "all" || existingChoice === "essential") {
+      banner.hidden = true;
+      if (existingChoice === "all") {
+        CabWayAnalytics.enableExternalAnalytics();
+        CabWayAnalytics.track("page_view");
+      }
+    } else {
+      banner.hidden = false;
+    }
+
+    document.querySelectorAll("[data-open-cookie-settings]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        banner.hidden = false;
+        if (acceptBtn) acceptBtn.focus();
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest ? e.target.closest("a[href]") : null;
+      if (!link) return;
+      const href = link.getAttribute("href") || "";
+      if (href.startsWith("tel:")) {
+        CabWayAnalytics.track("phone_call_click");
+      } else if (href.includes("wa.me/")) {
+        CabWayAnalytics.track("whatsapp_click");
+      } else if (href.includes("instagram.com/")) {
+        CabWayAnalytics.track("instagram_click");
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initNavigation();
     initFaqAccordion();
@@ -1667,5 +1901,6 @@
     initGravityBackdrop();
     init3DTiltCards();
     initTourSlider();
+    initCookieConsent();
   });
 })();
