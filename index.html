@@ -41,77 +41,52 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@id": "https://cabway.in/#business",
-    "@type": "LocalBusiness",
-    "additionalType": "https://schema.org/TaxiService",
-    "name": "CabWay",
-    "image": "https://cabway.in/assets/images/hero-cab.jpg",
-    "logo": "https://cabway.in/assets/images/cabway-logo.png",
-    "url": "https://cabway.in/",
-    "telephone": "+91-95270-70798",
-    "email": "bookings@cabway.in",
-    "priceRange": "₹14/km - ₹55/km",
-    "sameAs": [
-      "https://www.instagram.com/cabwaytravel/"
-    ],
-    "areaServed": ["Pune", "Mumbai", "Mumbai Airport CSMIA", "Pune Airport PNQ", "Lonavala", "Mahabaleshwar", "Shirdi", "Nashik", "Thane", "Navi Mumbai"],
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-      "opens": "00:00",
-      "closes": "23:59"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "380",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Sr No. 5, Abhijeet Gaikwad, Near Vega Centre Building, Swargate",
-      "addressLocality": "Pune",
-      "addressRegion": "MH",
-      "postalCode": "411052",
-      "addressCountry": "IN"
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "CabWay Pune & Mumbai Cab Tariff",
-      "itemListElement": [
-        {"@type": "Offer", "name": "Pune to Mumbai Sedan (Dzire / Aura) All Included", "price": "3200", "priceCurrency": "INR"},
-        {"@type": "Offer", "name": "Pune to Mumbai Ertiga / Rumion All Included", "price": "3500", "priceCurrency": "INR"},
-        {"@type": "Offer", "name": "Pune to Mumbai Innova Crysta Drop All Included", "price": "5000", "priceCurrency": "INR"},
-        {"@type": "Offer", "name": "Pune to Mumbai Innova Hycross Drop All Included", "price": "6000", "priceCurrency": "INR"}
-      ]
-    }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+    "@graph": [
       {
-        "@type": "Question",
-        "name": "What is included in Pune to Mumbai pickup/drop rates (₹3,200 / ₹3,500 / ₹5,000 / ₹6,000)?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Sedan (Dzire/Aura) at ₹3,200, Ertiga/Rumion at ₹3,500, Innova Crysta Drop at ₹5,000, and Innova Hycross Drop at ₹6,000 include fuel, Expressway tolls, and driver allowance. For Mumbai Pickup (Mumbai to Pune), airport/location parking is extra at actual receipt for Crysta & Hycross."}
+        "@type": "Organization",
+        "@id": "https://cabway.in/#organization",
+        "name": "CabWay Mobility Services",
+        "url": "https://cabway.in/",
+        "logo": "https://cabway.in/assets/images/cabway-logo.png",
+        "telephone": "+91 95270 70798",
+        "email": "bookings@cabway.in",
+        "sameAs": [
+          "https://www.instagram.com/cabwaytravel/"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "booking enquiries",
+          "telephone": "+91 95270 70798",
+          "email": "bookings@cabway.in"
+        }
       },
       {
-        "@type": "Question",
-        "name": "Are night charges applied for late-night or early-morning pickups?",
-        "acceptedAnswer": {"@type": "Answer", "text": "For standard per-km City, Airport, and Outstation rides between 11:00 PM and 5:00 AM, a flat night allowance of ₹150 (City/Airport) or ₹250 (Outstation) applies."}
-      },
-      {
-        "@type": "Question",
-        "name": "What is the waiting charge policy for city and airport pickups?",
-        "acceptedAnswer": {"@type": "Answer", "text": "City pickups include 15 minutes free waiting and Airport pickups at PNQ and BOM T1/T2 include 45 minutes complimentary waiting after flight landing."}
-      },
-      {
-        "@type": "Question",
-        "name": "What is your cancellation and outstation driver allowance policy?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Cancel free up to 2 hours before City/Airport rides and 6 hours before Outstation or Bus departures. Round-trip driver allowance ranges from ₹300 to ₹800/day."}
+        "@type": "TaxiService",
+        "@id": "https://cabway.in/#taxi-service",
+        "name": "CabWay cab and group transport service",
+        "url": "https://cabway.in/",
+        "provider": {
+          "@id": "https://cabway.in/#organization"
+        },
+        "areaServed": [
+          {"@type": "City", "name": "Pune"},
+          {"@type": "City", "name": "Mumbai"},
+          {"@type": "City", "name": "Thane"},
+          {"@type": "City", "name": "Navi Mumbai"},
+          {"@type": "Place", "name": "Lonavala"},
+          {"@type": "Place", "name": "Mahabaleshwar"},
+          {"@type": "Place", "name": "Shirdi"},
+          {"@type": "City", "name": "Nashik"},
+          {"@type": "Place", "name": "Alibaug"}
+        ],
+        "serviceType": [
+          "Pune to Mumbai and Mumbai to Pune cab bookings",
+          "Airport transfers at Pune and Mumbai airports",
+          "Pune local hourly cab rentals",
+          "Maharashtra outstation cab tours",
+          "Tempo Traveller and Force Urbania rentals",
+          "32-seat and 45-seat bus charters"
+        ]
       }
     ]
   }
@@ -249,8 +224,8 @@
               <div class="metric-label">Avg. City Dispatch</div>
             </div>
             <div>
-              <div class="metric-val">4.9 / 5</div>
-              <div class="metric-label">Passenger Rating</div>
+              <div class="metric-val">All-In</div>
+              <div class="metric-label">Corridor &amp; Per-Km Fares</div>
             </div>
             <div>
               <div class="metric-val">24 &times; 7</div>
@@ -401,7 +376,7 @@
                       </div>
                       <div class="cab-option">
                         <input type="radio" id="cab-bus" name="cabCategory" value="bus">
-                        <label for="cab-bus"><strong>32 / 45 Bus</strong><span>Coach &bull; ₹45/km</span></label>
+                        <label for="cab-bus"><strong>32 / 45 Bus</strong><span>32S ₹42 &bull; 45S ₹55/km</span></label>
                       </div>
                     </div>
                   </div>
@@ -491,10 +466,10 @@
             <span class="eyebrow">Real Fleet Showcase</span>
             <h2 class="section-title">Dzire, Aura, Ertiga, Innova Crysta, Hycross, Urbania &amp; Buses</h2>
             <p class="section-subtitle">
-              Sanitized AC vehicles for Pune city rides, Mumbai Airport transfers, and group bus charters. View all 12 vehicle models on our Fleet page.
+              Sanitized AC vehicles for Pune city rides, Mumbai Airport transfers, and group bus charters. View all 13 vehicle models on our Fleet page.
             </p>
           </div>
-          <a href="fleet.html" class="btn btn-outline">See All 12 Models &amp; Rate Card &rarr;</a>
+          <a href="fleet.html" class="btn btn-outline">See All 13 Models &amp; Rate Card &rarr;</a>
         </div>
 
         <div class="fleet-grid">
@@ -651,8 +626,8 @@
                 <li>Weddings, corporate offsites &amp; group tours</li>
               </ul>
               <div class="fleet-rate-row">
-                <span class="fleet-rate">₹45<small>/km est.</small></span>
-                <span class="fleet-base">32S &amp; 45S Available</span>
+                <span class="fleet-rate">₹42&ndash;₹55<small>/km est.</small></span>
+                <span class="fleet-base">32S ₹42/km &bull; 45S ₹55/km</span>
               </div>
               <button type="button" class="btn btn-dark btn-block" data-select-cab="bus">Select Bus Charter</button>
             </div>
@@ -750,7 +725,7 @@
               <span class="package-dist">4 Hrs / 40 Km</span>
             </div>
             <h3 class="package-title">Half-Day Pune City Rental</h3>
-            <p class="package-desc">Multi-stop city cab in Dzire or Hyundai Aura for corporate meetings, clinics, or shopping.</p>
+            <p class="package-desc">Multi-stop city cab in Dzire or Hyundai Aura for meetings, clinics, or shopping. See <a href="pune-local-cab-rental.html" class="inline-link">hourly package details</a>.</p>
             <div class="package-footer">
               <div class="package-price"><small>Sedan starts at</small><strong>₹703</strong></div>
               <button type="button" class="btn btn-primary btn-sm" data-select-package="half-day-pune">Pre-fill &amp; Book</button>
@@ -805,7 +780,7 @@
           <span class="eyebrow">The CabWay Promise</span>
           <h2 class="section-title">Why Thousands Trust Us Between Pune &amp; Mumbai</h2>
           <p class="section-subtitle">
-            Rated 4.9/5 across 380+ verified rides—built around punctuality, honest per-km billing, and highway-trained chauffeurs.
+            Book CabWay for Pune&ndash;Mumbai travel, airport transfers, local rentals and Maharashtra outstation trips. Compare vehicle options and published fare details before confirming your journey.
           </p>
         </div>
 
@@ -839,24 +814,6 @@
             <p>Single-vendor reliability from 4-seat Dzire/Aura up to Force Urbania and 32/45-seater AC buses.</p>
           </div>
         </div>
-
-        <div class="reviews-grid">
-          <article class="review-card">
-            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <p class="review-quote">“Booked CabWay’s Black Innova Crysta drop from Baner to Mumbai Airport T2 at ₹5,000 all included. Driver arrived 15 minutes early and handled all Expressway tolls smoothly.”</p>
-            <div class="review-author"><strong>Sneha Deshmukh</strong><span>Baner, Pune &bull; Innova Crysta Drop</span></div>
-          </article>
-          <article class="review-card">
-            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <p class="review-quote">“Took a Rumion from Mumbai Airport to Kothrud for ₹3,500 all-in, plus hired their 32-seater Starbus for our wedding guests. Spotless vehicles and zero surprises!”</p>
-            <div class="review-author"><strong>Aditya Joshi</strong><span>Kothrud, Pune &bull; Rumion &amp; 32-Seater Bus</span></div>
-          </article>
-          <article class="review-card">
-            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <p class="review-quote">“Our IT team relies on CabWay’s Dzire &amp; Aura Sedans (₹3,200 Pune-Mumbai) and Force Urbania vans for client site visits in Hinjewadi and BKC.”</p>
-            <div class="review-author"><strong>Priya Nair</strong><span>Bandra Kurla Complex, Mumbai &bull; Corporate Client</span></div>
-          </article>
-        </div>
       </div>
     </section>
 
@@ -872,20 +829,20 @@
         </div>
         <div class="seo-routes-grid">
           <div class="seo-route-box">
-            <h3>Pune to Mumbai Airport Cab</h3>
+            <h3><a href="pune-to-mumbai-cab.html" style="text-decoration: underline; text-underline-offset: 3px;">Pune to Mumbai Airport Cab</a></h3>
             <p>24/7 pickups from Hinjewadi, Baner, Wakad, Kothrud, Viman Nagar, Kharadi &amp; Hadapsar to CSMIA Mumbai T1 &amp; T2.</p>
           </div>
           <div class="seo-route-box">
-            <h3>Mumbai to Pune Taxi Pickup</h3>
-            <p>Flight-tracked pickups from Mumbai Airport T1/T2, Bandra BKC, Dadar, Thane &amp; Navi Mumbai to all Pune zones.</p>
+            <h3><a href="airport-transfers-pune-mumbai.html" style="text-decoration: underline; text-underline-offset: 3px;">Mumbai &amp; Pune Airport Transfers</a></h3>
+            <p>Flight-tracked pickups from Mumbai Airport T1/T2, Pune Airport (PNQ), BKC, Dadar, Thane &amp; Navi Mumbai.</p>
           </div>
           <div class="seo-route-box">
-            <h3>Innova Crysta &amp; Hycross Rental</h3>
-            <p>White &amp; Black Innova Crysta (₹20/km) and Luxury Innova Hycross (₹25/km) for Mumbai Airport, Lonavala, Mahabaleshwar &amp; Shirdi.</p>
+            <h3><a href="pune-local-cab-rental.html" style="text-decoration: underline; text-underline-offset: 3px;">Innova Crysta, Hycross &amp; Local Rentals</a></h3>
+            <p>White &amp; Black Innova Crysta (₹20/km), Hycross (₹25/km), and Pune 4 hr/40 km local hourly packages starting at ₹703.</p>
           </div>
           <div class="seo-route-box">
-            <h3>Force Urbania &amp; 32/45-Seater Bus</h3>
-            <p>Group travel with Force Tempo Traveller (₹28/km), Force Urbania luxury vans (₹36/km), 32-seater Starbus &amp; 45-seater AC coaches.</p>
+            <h3><a href="bus-rental-pune.html" style="text-decoration: underline; text-underline-offset: 3px;">Force Urbania &amp; 32/45-Seater Bus</a></h3>
+            <p>Group travel with Force Tempo Traveller (₹28/km), Force Urbania luxury vans (₹36/km), 32-seater Starbus (₹42/km est.) &amp; 45-seater AC coaches (₹55/km est.).</p>
           </div>
         </div>
       </div>
@@ -967,6 +924,10 @@
             <li><a href="index.html">Home &amp; Fare Estimator</a></li>
             <li><a href="fleet.html">Fleet &amp; Rate Card</a></li>
             <li><a href="packages.html">Pune &harr; Mumbai Packages</a></li>
+            <li><a href="pune-to-mumbai-cab.html">Pune to Mumbai Cab</a></li>
+            <li><a href="airport-transfers-pune-mumbai.html">Airport Cab Transfers</a></li>
+            <li><a href="pune-local-cab-rental.html">Pune Local Cab Rental</a></li>
+            <li><a href="bus-rental-pune.html">Bus &amp; Tempo Rental Pune</a></li>
             <li><a href="tours.html">Maharashtra &amp; Pune Tours</a></li>
             <li><a href="about.html">About &amp; Driver Safety</a></li>
             <li><a href="faq.html">FAQs &amp; Policies</a></li>

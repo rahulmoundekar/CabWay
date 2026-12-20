@@ -35,6 +35,12 @@ const server = http.createServer((req, res) => {
   }
 
   fs.stat(filePath, (err, stats) => {
+    if ((err || !stats.isFile()) && !path.extname(filePath) && fs.existsSync(filePath + ".html")) {
+      filePath += ".html";
+      res.writeHead(200, { "Content-Type": MIME_TYPES[".html"] });
+      fs.createReadStream(filePath).pipe(res);
+      return;
+    }
     if (err || !stats.isFile()) {
       const notFoundPage = path.join(ROOT, "404.html");
       if (fs.existsSync(notFoundPage)) {

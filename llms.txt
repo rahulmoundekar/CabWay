@@ -29,11 +29,15 @@
 - **Toyota Innova Hycross (Luxury Hybrid):** ₹25/km (7 Passengers)
 - **Force Tempo Traveller (12-17 Seater):** ₹28/km
 - **Force Urbania Luxury Van (13-17 Seater):** ₹36/km
-- **32-Seater & 45-Seater AC Coach Buses:** ₹45/km – ₹55/km
+- **32-Seater & 45-Seater AC Coach Buses:** ₹42/km (32-Seater est.) – ₹55/km (45-Seater est.)
 
 ## Core Pages
 
 - [Home & Instant Fare Estimator](https://cabway.in/): Live 3-step trip calculator with geolocation autocomplete, Haversine distance estimation, and instant WhatsApp confirmation.
+- [Pune to Mumbai Cab](https://cabway.in/pune-to-mumbai-cab.html): Fixed all-inclusive Sedan (₹3,200), Ertiga/Rumion (₹3,500), Innova Crysta (₹5,000), and Hycross (₹6,000) corridor fares and Expressway pickup rules.
+- [Pune & Mumbai Airport Transfers](https://cabway.in/airport-transfers-pune-mumbai.html): PNQ Lohegaon, Mumbai CSMIA T1/T2, and Navi Mumbai Airport (NMIA) pickup & drop tariffs with flight delay tracking.
+- [Pune Local Cab Rental](https://cabway.in/pune-local-cab-rental.html): Half-day 4 hrs / 40 km and full-day 8 hrs / 80 km Pune city packages for Hinjewadi, Kharadi, Shivajinagar, and Swargate.
+- [32 & 45 Seater Bus Rental Pune](https://cabway.in/bus-rental-pune.html): AC coach buses (32-seater ₹42/km est., 45-seater ₹55/km est.), Force Urbania (₹36/km), and Tempo Traveller charters.
 - [Fleet & Rate Card](https://cabway.in/fleet.html): Complete specifications and pricing for Dzire, Aura, Tour S, Ertiga, Rumion, Innova, Crysta, Hycross, Force Urbania, Tempo Traveller, and 32/45-seater AC buses.
 - [Pune to Mumbai Packages](https://cabway.in/packages.html): Fixed-fare corridor packages covering Mumbai Airport (BOM T1/T2), Navi Mumbai International Airport (NMIA), Atal Setu (MTHL), Pune Airport (PNQ), Lonavala, Mahabaleshwar, and Shirdi.
 - [Tours & Pune Darshan](https://cabway.in/tours.html): Curated outstation cab & bus packages from Pune to Mumbai, Alibaug, Shirdi (via Samruddhi / Sinnar corridors), Nashik, Goa, Gokarna, Mahabaleshwar, Lonavala, and Pune City Sightseeing.

@@ -2808,3 +2808,87 @@ h4 {
   font-size: 0.82rem;
   color: var(--cw-text-muted);
 }
+
+/* Dedicated SEO Service Landing Pages */
+.page-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.service-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.service-card {
+  min-width: 0;
+  max-width: 100%;
+  background: var(--cw-white);
+  border: 1.5px solid var(--cw-border);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 640px) {
+  .service-card {
+    padding: 1.1rem 1rem;
+  }
+}
+
+.service-card h2 {
+  font-size: clamp(1.22rem, 2.2vw, 1.5rem);
+  color: var(--cw-dark);
+  margin: 0 0 0.65rem;
+}
+
+.service-card h3 {
+  font-size: 1.05rem;
+  color: var(--cw-dark);
+  margin: 1rem 0 0.35rem;
+}
+
+.service-card p,
+.service-card li {
+  font-size: 0.95rem;
+  color: var(--cw-text-muted);
+}
+
+.service-card ul,
+.service-card ol {
+  margin: 0.5rem 0 0.75rem;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.inline-link {
+  color: var(--cw-eyebrow);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.inline-link:hover {
+  color: var(--cw-dark);
+}
+
+.service-notice {
+  margin-top: 0.9rem;
+  padding: 0.85rem 1rem;
+  background: var(--cw-surface);
+  border-left: 4px solid var(--cw-primary);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  color: var(--cw-text);
+}
+
+.route-pill-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
