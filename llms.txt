@@ -1,6 +1,6 @@
 # CabWay
 
-> CabWay Mobility Services provides verified outstation cabs, Pune to Mumbai Airport pickup/drop transfers, executive SUVs, Force Urbania luxury vans, and 32/45-seater AC buses across Pune, Mumbai, Navi Mumbai, and Maharashtra with transparent, zero-hidden-fee pricing.
+> CabWay Tours & Travel provides verified outstation cabs, Pune to Mumbai Airport pickup/drop transfers, executive SUVs, Force Urbania luxury vans, and 32/45-seater AC buses across Pune, Mumbai, Navi Mumbai, and Maharashtra with transparent, zero-hidden-fee pricing.
 
 ## Contact & Dispatch
 
@@ -9,7 +9,7 @@
 - **WhatsApp Booking:** https://wa.me/919527070798
 - **Instagram:** https://www.instagram.com/cabwaytravel/
 - **Email:** bookings@cabway.in
-- **Office Address:** Sr No. 5, Abhijeet Gaikwad, Near Vega Centre Building, Swargate, Pune, Maharashtra - 411052
+- **Office Address:** S No. 5, Near Vega Centre Building, Swargate, Pune, Maharashtra 411052
 - **Service Coverage:** Pune, Mumbai, Mumbai Airport (BOM T1/T2), Pune Airport (PNQ) & Maharashtra Outstation
 
 ## Pune to Mumbai Fixed Corridor Rates
@@ -33,7 +33,7 @@
 
 ## Core Pages
 
-- [Home & Instant Fare Estimator](https://cabway.in/): Live 3-step trip calculator with geolocation autocomplete, Haversine distance estimation, and instant WhatsApp confirmation.
+- [Home & Instant Fare Estimator](https://cabway.in/): Live 3-step trip calculator with geolocation autocomplete, Haversine distance estimation, and WhatsApp booking-request handoff; dispatch confirmation is provided separately.
 - [Pune to Mumbai Cab](https://cabway.in/pune-to-mumbai-cab.html): Fixed all-inclusive Sedan (₹3,200), Ertiga/Rumion (₹3,500), Innova Crysta (₹5,000), and Hycross (₹6,000) corridor fares and Expressway pickup rules.
 - [Pune & Mumbai Airport Transfers](https://cabway.in/airport-transfers-pune-mumbai.html): PNQ Lohegaon, Mumbai CSMIA T1/T2, and Navi Mumbai Airport (NMIA) pickup & drop tariffs with flight delay tracking.
 - [Pune Local Cab Rental](https://cabway.in/pune-local-cab-rental.html): Half-day 4 hrs / 40 km and full-day 8 hrs / 80 km Pune city packages for Hinjewadi, Kharadi, Shivajinagar, and Swargate.

@@ -1467,7 +1467,7 @@
         .join("");
 
       const waMessage = [
-        `Hello CabWay, I'd like to confirm my booking:`,
+        `Hello CabWay, I'd like to request this booking:`, 
         `Ref: ${refId}`,
         `Trip: ${TRIP_LABELS[data.tripType]}`,
         `Vehicle: ${fareResult.cab.name}`,
@@ -1498,12 +1498,12 @@
       confirmationWrap.hidden = false;
       confirmationWrap.focus();
       SpamGuard.markSubmitted("booking");
-      CabWayAnalytics.track("booking_confirmed", {
+      CabWayAnalytics.track("booking_request_prepared", {
         tripType: data.tripType,
         cabId: data.cabId,
         distanceKm: data.distance,
       });
-      showToast(`Booking ${refId} confirmed! Ready for dispatch.`);
+      showToast(`Request ${refId} prepared. Send it on WhatsApp to request confirmation.`);
     });
 
     if (newBookingBtn) {
